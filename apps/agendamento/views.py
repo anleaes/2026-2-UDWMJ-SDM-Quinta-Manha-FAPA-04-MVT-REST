@@ -30,3 +30,8 @@ def menu_agendamento(request):
     template_name = 'agendamentos/menu_agendamento.html'
     context = {}
     return render(request, template_name, context)
+
+def delete_agendamento(request, id_agendamento):
+    agendamento = Agendamento.objects.get(id=id_agendamento)
+    agendamento.delete()
+    return redirect('agendamentos:list_agendamento')
