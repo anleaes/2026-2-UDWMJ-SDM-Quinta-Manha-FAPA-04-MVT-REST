@@ -59,7 +59,8 @@ Lista de Prontuario - {{ block.super }}
         <th>{{ prontuario.alergias }}</th>
         <th>{{ prontuario.historico_familiar }}</th>
         <th>{{ prontuario.paciente }}</th>
-        <th><a href="{% url 'prontuarios:delete_prontuario' prontuario.id %}"></a><img src="{% static 'img\deleta.png' %}" width="30px" height="30px"></th>
+        <th><a href="{% url 'prontuarios:delete_prontuario' prontuario.id %}"><img src="{% static 'img\deleta.png' %}" width="30px" height="30px"></a></th>
+        <th><a href="{% url 'prontuarios:edit_prontuario' prontuario.id %}"><img src="{% static 'img\edit.png' %}" width="30px" height="30px"></a></th>
     </tr>
     {% endfor %}
 </tbody>
