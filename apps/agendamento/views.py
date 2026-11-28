@@ -1,4 +1,4 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect, get_object_or_404
 from .forms import AgendamentoForm
 from .models import Agendamento
 
@@ -35,3 +35,16 @@ def delete_agendamento(request, id_agendamento):
     agendamento = Agendamento.objects.get(id=id_agendamento)
     agendamento.delete()
     return redirect('agendamentos:list_agendamento')
+
+def edit_agendamento(request, id_agendamento):
+    template_name = 'agendamentos/adicionar_agendamento.html'
+    context = {}
+    agendamento = get_object_or_404(Agendamento, id=id_agendamento)
+    if request.method == 'POST':
+        form = AgendamentoForm(request.POST, instance = agendamento)
+        if form.is_valid():
+            form.save()
+            return redirect('agendamentos:list_agendamento')
+    form = AgendamentoForm(instance=agendamento)
+    context ['form'] = form
+    return render(request, template_name, context)
