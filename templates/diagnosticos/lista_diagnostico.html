@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% load static %}
+
 {% block title %}
 Lista de diagnostico 
 {% endblock %}
@@ -54,6 +56,7 @@ Lista de diagnostico
     <th>{{ diagnostico.data }}</th>
     <th>{{ diagnostico.consulta }}</th>
     <th>{{ diagnostico.prontuario }}</th>
+    <th><a href="{% url 'diagnosticos:delete_diagnostico' diagnostico.id %}"><img src="{% static 'img/deleta.png' %}"></a></th>
   </tr>
   {% endfor %}
 
