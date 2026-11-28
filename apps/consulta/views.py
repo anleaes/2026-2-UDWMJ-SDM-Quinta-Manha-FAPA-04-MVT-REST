@@ -1,4 +1,4 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect, get_object_or_404
 from .forms import ConsultaForm
 from .models import Consulta
 
@@ -35,3 +35,16 @@ def delete_consulta(request, id_consulta):
     consulta = Consulta.objects.get(id=id_consulta)
     consulta.delete()
     return redirect('consultas:list_consulta')
+
+def edit_consulta(request, id_consulta):
+    template_name = 'consultas/adicionar_consulta.html'
+    context = {}
+    consulta = get_object_or_404(Consulta, id=id_consulta)
+    if request.method == 'POST':
+        form = ConsultaForm(request.POST, instance = consulta)
+        if form.is_valid():
+            form.save()
+            return redirect('consultas:list_consulta')
+    form = ConsultaForm(instance = consulta)
+    context ['form'] = form
+    return render(request, template_name, context)
