@@ -31,3 +31,7 @@ def menu_exame(request):
     context = {}
     return render(request, template_name, context)
 
+def delete_exame(request, id_exame):
+    exame = Exame.objects.get(id=id_exame)
+    exame.delete()
+    return redirect('exames:list_exame')
