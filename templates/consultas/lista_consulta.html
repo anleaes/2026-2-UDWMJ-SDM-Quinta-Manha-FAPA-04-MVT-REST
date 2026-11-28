@@ -62,6 +62,7 @@ Lista
       <th>{{ consulta.paciente }}</th>
       <th>{{ consulta.profissional_saude}}</th>
       <th><a href="{% url 'consultas:delete_consulta' consulta.id %}"><img src="{% static 'img/deleta.png' %}" width="30px" height="30px"></a></th>
+      <th><a href="{% url 'consultas:edit_consulta' consulta.id %}"><img src="{% static 'img/edit.png' %}" width="30px" height="30px"></a></th>
 
     </tr>
     {% endfor %}
