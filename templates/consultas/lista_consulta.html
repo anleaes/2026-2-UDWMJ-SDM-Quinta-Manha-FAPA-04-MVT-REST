@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% load static %}
+
 {% block title %}
 Lista 
 {% endblock %}
@@ -59,6 +61,7 @@ Lista
       <th>{{ consulta.sala }}</th>
       <th>{{ consulta.paciente }}</th>
       <th>{{ consulta.profissional_saude}}</th>
+      <th><a href="{% url 'consultas:delete_consulta' consulta.id %}"><img src="{% static 'img/deleta.png' %}" width="30px" height="30px"></a></th>
 
     </tr>
     {% endfor %}
