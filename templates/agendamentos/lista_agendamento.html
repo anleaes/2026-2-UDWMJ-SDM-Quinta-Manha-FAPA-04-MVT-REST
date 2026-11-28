@@ -60,6 +60,7 @@ Lista
       <th>{{ agendamento.profissional_saude }}</th>
       <th>{{ agendamento.paciente }}</th>
       <th>{{ agendamento.recepcionista }}</th>
+      <th><a href="{% url 'agendamentos:delete_agendamento' agendamento.id %}"><img src="{% static 'img/deleta.png' %}"></a></th>
     </tr>
     {% endfor %}
    </tbody>
