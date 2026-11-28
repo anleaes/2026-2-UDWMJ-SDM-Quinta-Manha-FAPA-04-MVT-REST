@@ -65,7 +65,7 @@ Lista
       <th>{{ exame.consulta }}</th>
       <th>{{ exame.profissional_saude}}</th>
       <th><a href="{% url 'exames:delete_exame' exame.id %}"><img src="{% static 'img/deleta.png' %}" width="30px" height="30px"></a></th>
-    </tr>
+   
     {% endfor %}
    </tbody>
 
