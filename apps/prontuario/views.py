@@ -32,3 +32,8 @@ def menu_prontuario(request):
     context = {}
     return render(request,template_name,context)
 
+def delete_prontuario(request, id_prontuario):
+    prontuario = Prontuario.objects.get(id=id_prontuario)
+    prontuario.delete()
+    return redirect('prontuarios:list_prontuario')
+
