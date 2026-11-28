@@ -30,3 +30,8 @@ def menu_consulta(request):
     template_name = 'consultas/menu_consulta.html'
     context = {}
     return render(request, template_name, context)
+
+def delete_consulta(request, id_consulta):
+    consulta = Consulta.objects.get(id=id_consulta)
+    consulta.delete()
+    return redirect('consultas:list_consulta')
