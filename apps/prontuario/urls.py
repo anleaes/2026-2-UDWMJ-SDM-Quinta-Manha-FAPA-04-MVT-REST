@@ -7,4 +7,5 @@ urlpatterns = [
    path('adicionar/',views.add_prontuario, name = 'add_prontuario'),
    path('lista/', views.list_prontuario, name = 'list_prontuario'),
    path('menu/', views.menu_prontuario, name = 'menu_prontuario'),
+   path('deletar/<int:id_prontuario>/', views.delete_prontuario, name='delete_prontuario'),
 ]
