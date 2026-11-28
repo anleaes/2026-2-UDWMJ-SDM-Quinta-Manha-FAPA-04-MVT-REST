@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% load static %}
+
 {% block title %}
 
 Lista de Prontuario - {{ block.super }}
@@ -50,13 +52,15 @@ Lista de Prontuario - {{ block.super }}
 
 
 <tbody>
-    {% for prontuario in prontuario %}
+    {% for prontuario in prontuarios %}
     <tr>
         <th>{{ prontuario.id }}</th>
-        <th>{{ prontuario.tipo_sanguinio }}</th>
+        <th>{{ prontuario.tipo_sanguineo }}</th>
         <th>{{ prontuario.alergias }}</th>
         <th>{{ prontuario.historico_familiar }}</th>
         <th>{{ prontuario.paciente }}</th>
+        <th><a href="{% url 'prontuarios:delete_prontuario' prontuario.id %}"><img src="{% static 'img\deleta.png' %}" width="30px" height="30px"></a></th>
+        <th><a href="{% url 'prontuarios:edit_prontuario' prontuario.id %}"><img src="{% static 'img\edit.png' %}" width="30px" height="30px"></a></th>
     </tr>
     {% endfor %}
 </tbody>
