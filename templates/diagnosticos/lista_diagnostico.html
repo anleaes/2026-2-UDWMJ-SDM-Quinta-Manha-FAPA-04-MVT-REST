@@ -56,7 +56,7 @@ Lista de diagnostico
     <th>{{ diagnostico.data }}</th>
     <th>{{ diagnostico.consulta }}</th>
     <th>{{ diagnostico.prontuario }}</th>
-    <th><a href="{% url 'diagnosticos:delete_diagnostico' diagnostico.id %}"><img src="{% static 'img/deleta.png' %}"></a></th>
+    <th><a href="{% url 'diagnosticos:delete_diagnostico' diagnostico.id %}"><img src="{% static 'img/deleta.png' %}" width="30px" height="30px"></a></th>
   </tr>
   {% endfor %}
 
