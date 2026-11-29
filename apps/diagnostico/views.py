@@ -13,7 +13,7 @@ def add_diagnostico(request):
             f = form.save(commit=False)
             f.save()
             form.save_m2m()
-            return redirect('core:home')
+            return redirect('diagnosticos:list_diagnostico')
     form = DiagnosticoForm()
     context ['form'] = form
     return render(request, template_name, context)
