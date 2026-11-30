@@ -3,6 +3,7 @@ from django.utils import timezone
 from sala.models import Sala
 from paciente.models import Paciente
 from profissional_saude.models import Profissional_saude
+from agendamento.models import Agendamento
 
 # Create your models here.
 
@@ -11,8 +12,7 @@ class Consulta(models.Model):
     horario = models.TimeField(default=timezone.now)
     data = models.DateField(default=timezone.now)
     sala = models.ForeignKey(Sala, on_delete=models.CASCADE,default=1)
-    paciente = models.ForeignKey(Paciente, on_delete=models.CASCADE,default=1)
-    profissional_saude = models.ForeignKey(Profissional_saude, on_delete=models.CASCADE,default=1)
+    agendamento = models.ForeignKey(Agendamento,on_delete=models.CASCADE, null = True,blank= True)
 
     class Meta:
         verbose_name = 'consulta'
