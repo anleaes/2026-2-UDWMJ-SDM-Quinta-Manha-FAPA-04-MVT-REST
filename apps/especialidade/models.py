@@ -10,6 +10,7 @@ class Especialidade(models.Model):
     class Meta:
         verbose_name = 'especialidade'
         verbose_name_plural = 'especialidades'
+        ordering = ['id']
 
     def __str__(self):
         return f'{self.tipo}'
