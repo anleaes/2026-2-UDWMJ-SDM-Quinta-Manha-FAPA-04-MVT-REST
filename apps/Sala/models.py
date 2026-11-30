@@ -7,8 +7,9 @@ class Sala(models.Model):
     numero = models.CharField('numero', max_length=2)
     status = models.CharField('status',max_length=15)
     setor = models.CharField('setor',max_length=1)
-    especialidade = models.ForeignKey(Especialidade,on_delete=models.CASCADE)
-
+    especialidade = models.ForeignKey(Especialidade,on_delete=models.CASCADE,null=True,blank=True)
+    
+    
     class Meta:
         verbose_name = 'sala'
         verbose_name_plural = 'salas'
