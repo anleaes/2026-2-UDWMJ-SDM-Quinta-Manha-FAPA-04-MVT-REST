@@ -20,4 +20,4 @@ class Consulta(models.Model):
         ordering = ['id']
 
     def __str__(self):
-        return f'{self.tipo} - {self.paciente}'
+        return f'{self.tipo} - {self.sala}'
