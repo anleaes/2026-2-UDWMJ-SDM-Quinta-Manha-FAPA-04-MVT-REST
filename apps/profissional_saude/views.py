@@ -1,4 +1,4 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect, get_object_or_404
 from .forms import Profissional_saudeForms
 from .models import Profissional_saude
 
@@ -29,4 +29,22 @@ def list_profissional_saude(request):
 def menu_profissional_saude(request):
     template_name = 'profissionais_saude/menu_profissional_saude.html'
     context = {}
+    return render(request, template_name, context)
+
+def delete_profissional_saude(request, id_profissional_saude):
+    profissional_saude = Profissional_saude.objects.get(id=id_profissional_saude)
+    profissional_saude.delete()
+    return redirect('profissionais_saude:list_profissional_saude')
+
+def edit_profissional_saude(request, id_profissional_saude):
+    template_name = 'profissionais_saude/adicionar_profissional_saude.html'
+    context = {}
+    profissional_saude = get_object_or_404(Profissional_saude, id=id_profissional_saude)
+    if request.method == 'POST':
+        form = Profissional_saudeForms(request.POST, instance = profissional_saude)
+        if form.is_valid():
+            form.save()
+            return redirect('profissionais_saude:list_profissional_saude')
+    form = Profissional_saudeForms(instance=profissional_saude)
+    context ['form'] = form
     return render(request, template_name, context)

@@ -32,3 +32,21 @@ def menu_prontuario(request):
     context = {}
     return render(request,template_name,context)
 
+def delete_prontuario(request, id_prontuario):
+    prontuario = Prontuario.objects.get(id=id_prontuario)
+    prontuario.delete()
+    return redirect('prontuarios:list_prontuario')
+
+def edit_prontuario(request, id_prontuario):
+    template_name = 'prontuarios/adicionar_prontuario.html'
+    context = {}
+    prontuario = get_object_or_404(Prontuario, id=id_prontuario)
+    if request.method == 'POST':
+        form = ProntuarioForm(request.POST, instance = prontuario)
+        if form.is_valid():
+            form.save()
+            return redirect('prontuarios:list_prontuario')
+    form = ProntuarioForm(instance=prontuario)
+    context ['form'] = form
+    return render(request, template_name, context)
+
