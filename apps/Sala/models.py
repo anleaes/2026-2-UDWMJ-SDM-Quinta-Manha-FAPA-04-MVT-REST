@@ -1,4 +1,5 @@
 from django.db import models
+from especialidade.models import Especialidade
 
 # Create your models here.
 
@@ -6,6 +7,7 @@ class Sala(models.Model):
     numero = models.CharField('numero', max_length=2)
     status = models.CharField('status',max_length=15)
     setor = models.CharField('setor',max_length=1)
+    especialidade = models.ForeignKey(Especialidade,on_delete=models.CASCADE)
 
     class Meta:
         verbose_name = 'sala'
