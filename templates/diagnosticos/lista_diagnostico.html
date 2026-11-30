@@ -41,10 +41,10 @@ Lista de diagnostico
  <thead>
   <tr>
     <th>Id</th>
+    <th>Prontuario</th>
     <th>Descrição</th>
     <th>Data</th>
-    <th>Consulta</th>
-    <th>Prontuario</th>
+    <th>Profissional de saude</th>
   </tr>
  </thead>
 
@@ -52,10 +52,10 @@ Lista de diagnostico
   {% for diagnostico in diagnosticos %}
   <tr>
     <th>{{ diagnostico.id }}</th>
+    <th>{{ diagnostico.prontuario }}</th>
     <th>{{ diagnostico.descricao }}</th>
     <th>{{ diagnostico.data }}</th>
-    <th>{{ diagnostico.consulta }}</th>
-    <th>{{ diagnostico.prontuario }}</th>
+    <th>{{ diagnostico.profissional_saude }}</th>
     <th><a href="{% url 'diagnosticos:delete_diagnostico' diagnostico.id %}"><img src="{% static 'img/deleta.png' %}" width="30px" height="30px"></a></th>
     <th><a href="{% url 'diagnosticos:edit_diagnostico' diagnostico.id %}"><img src="{% static 'img/edit.png' %}" width="30px" height="30px"></a></th>
   </tr>

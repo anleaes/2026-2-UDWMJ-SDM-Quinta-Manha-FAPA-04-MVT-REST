@@ -11,8 +11,8 @@ class Consulta(models.Model):
     tipo = models.CharField('tipo', max_length=40)
     horario = models.TimeField(default=timezone.now)
     data = models.DateField(default=timezone.now)
-    sala = models.ForeignKey(Sala, on_delete=models.CASCADE,default=1)
-    agendamento = models.ForeignKey(Agendamento,on_delete=models.CASCADE, null = True,blank= True)
+    sala = models.ForeignKey(Sala,on_delete=models.CASCADE)
+    agendamento = models.ForeignKey(Agendamento, on_delete=models.CASCADE)
 
     class Meta:
         verbose_name = 'consulta'
@@ -20,4 +20,4 @@ class Consulta(models.Model):
         ordering = ['id']
 
     def __str__(self):
-        return f'{self.tipo} - {self.sala}'
+        return f'{self.agendamento}'

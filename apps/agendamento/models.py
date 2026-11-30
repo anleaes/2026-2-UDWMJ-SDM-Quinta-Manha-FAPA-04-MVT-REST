@@ -20,4 +20,4 @@ class Agendamento(models.Model):
         ordering = ['id']
 
     def __str__(self):
-      return f'{self.chamado} - {self.profissional_saude} - {self.paciente}'
+      return f'Chamado:{self.chamado} - {self.paciente} - {self.profissional_saude}'

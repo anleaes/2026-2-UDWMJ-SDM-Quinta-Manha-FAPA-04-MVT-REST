@@ -48,7 +48,6 @@ Lista
         <th>Observações</th>
         <th>Laudo</th>
         <th>Consulta</th>
-        <th>Profissional de saude</th>
 
     </tr>
    </thead>
@@ -63,7 +62,6 @@ Lista
       <th>{{ exame.obs }}</th>
       <th>{{ exame.laudo }}</th>
       <th>{{ exame.consulta }}</th>
-      <th>{{ exame.profissional_saude}}</th>
       <th><a href="{% url 'exames:delete_exame' exame.id %}"><img src="{% static 'img/deleta.png' %}" width="30px" height="30px"></a></th>
       <th><a href="{% url 'exames:edit_exame' exame.id %}"><img src="{% static 'img/edit.png' %}" width="30px" height="30px"></a></th>
    
