@@ -1,5 +1,7 @@
 {% extends 'base.html' %}
 
+{% load static %}
+
 {% block title %}
 Lista de Historico
 {% endblock %}
@@ -56,6 +58,8 @@ Lista de Historico
     <th>{{ historico.tipo }}</th>
     <th>{{ historico.risco }}</th>
     <th>{{ historico.prontuario }}</th>
+    <th><a href="{% url 'historicos:delete_historico' historico.id %}"><img src="{% static 'img/deleta.png'%}" width="30px" height="30px"></a></th>
+    <th><a href="{% url 'historicos:edit_historico' historico.id %}"><img src="{% static 'img/edit.png'%}" width="30px" height="30px"></a></th>
 </tr>
 {% endfor %}
 </tbody>

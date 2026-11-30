@@ -45,6 +45,7 @@ Lista
             <th>Tipo</th>
             <th>Pre Requisitos</th>
             <th>Status</th>
+            <th>Descrição</th>
         </tr>
     </thead>
 
@@ -55,7 +56,9 @@ Lista
             <th>{{ especialidade.tipo }}</th>
             <th>{{ especialidade.prerequisito }}</th>
             <th>{{ especialidade.status }}</th>
+            <th>{{ especialidade.descricao }}</th>
             <th><a href="{% url 'especialidades:delete_especialidade' especialidade.id %}"><img src="{% static 'img\deleta.png' %}" width="30px" height="30px"></a></th>
+            <th><a href="{% url 'especialidades:edit_especialidade' especialidade.id %}"><img src="{% static 'img\edit.png' %}" width="30px" height="30px"></a></th>
         </tr>
         {% endfor %}
     </tbody>

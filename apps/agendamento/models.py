@@ -19,5 +19,5 @@ class Agendamento(models.Model):
         verbose_name_plural = 'agendamentos'
         ordering = ['id']
 
-def __str__(self):
-    return f'{self.chamado} - {self.profissional_saude} - {self.paciente}'
+    def __str__(self):
+      return f'{self.chamado} - {self.profissional_saude} - {self.paciente}'
